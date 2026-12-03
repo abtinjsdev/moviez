@@ -1,53 +1,387 @@
-let nameapi;
 
-let typeapi;
+:root {
+  --bg: #000;
+  --surface: #111;
+  --surface-light: #191919;
+  --text: #f5f5f7;
+  --muted: #929292;
+  --white: #fff;
+  --blue: #2997ff;
+  --border: #292929;
+  --error: #ff453a;
+}
 
-const from = document.querySelector(".form");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-const button = document.querySelector(".button");
+html {
+  font-size: 62.5%;
+}
 
-const header = document.querySelector("#n-1");
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
 
-/**
- * Resolves the user's movie or series search data.
- *
- * @returns {Promise<Object>} The search name and selected content type.
- */
-const dataReady = new Promise((resolve) => {
+#n-1 {
+  width: min(900px, 90%);
+  margin: clamp(7rem, 18vh, 16rem) auto 0;
+  color: var(--text);
+  text-align: center;
+  font-size: clamp(3.4rem, 6vw, 6.4rem);
+  font-weight: 700;
+  letter-spacing: -0.3rem;
+  line-height: 1.1;
+}
 
-  button.addEventListener("click", function (e) {
+.form {
+  width: min(400px, calc(100% - 3rem));
+  min-height: 32rem;
+  margin: 4rem auto;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+}
 
-    e.preventDefault();
+.form input[type="radio"] {
+  display: none;
+}
 
-    const movie = document.querySelector(".movie");
+.form label {
+  width: min(270px, 100%);
+  padding: 1.3rem 2rem;
+  margin: 0.5rem 0;
+  text-align: center;
+  color: var(--text);
+  font-size: 1.6rem;
+  font-weight: 500;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  cursor: pointer;
+}
 
-    const series = document.querySelector(".series");
+.form input[type="radio"]:checked + label {
+  background: var(--white);
+  color: var(--bg);
+  border-color: var(--white);
+}
 
-    nameapi = document.querySelector("#name").value;
+#name {
+  width: min(270px, 100%);
+  height: 5rem;
+  margin-top: 2rem;
+  padding: 0 1.5rem;
+  color: var(--text);
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  outline: none;
+  font-family: inherit;
+  font-size: 1.5rem;
+  text-align: center;
+}
 
-    if (movie.checked) {
+#name::placeholder {
+  color: var(--muted);
+}
 
-      typeapi = "movie";
+#name:focus {
+  background: var(--white);
+  color: var(--bg);
+  border-color: var(--white);
+}
 
-    }
+button {
+  min-width: 13rem;
+  margin-top: 2rem;
+  padding: 1.2rem 2.5rem;
+  color: var(--bg);
+  background: var(--white);
+  border: none;
+  border-radius: 0.8rem;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-    if (series.checked) {
+button:active {
+  background: #dcdcdc;
+}
 
-      typeapi = "series";
+.card {
+  width: min(1100px, 100%);
+  min-height: 90vh;
+  margin: 0 auto;
+  padding: 7rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
 
-    }
+.header {
+  width: min(900px, 95%);
+  margin-bottom: 3rem;
+  color: var(--text);
+  font-size: clamp(3.6rem, 6vw, 6.8rem);
+  font-weight: 700;
+  letter-spacing: -0.25rem;
+  line-height: 1.1;
+  text-align: center;
+}
 
-    from.style.display = "none";
+.card a {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-    header.style.display = "none";
+#poster {
+  display: block;
+  width: min(340px, 75vw);
+  height: auto;
+  border-radius: 1.2rem;
+  object-fit: cover;
+}
 
-    resolve({
-      nameapi,
-      typeapi
-    });
+.year,
+.imdbID {
+  width: min(700px, 90%);
+  margin: 1.5rem auto 0;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
 
-  });
+.span,
+.span2 {
+  color: var(--text);
+  font-size: inherit;
+}
 
-});
+.details-toggle {
+  display: block;
+  margin-top: 2.5rem;
+  color: var(--muted);
+  cursor: pointer;
+}
 
-export { dataReady };
+.details {
+  width: min(800px, 95%);
+  margin-top: 2rem;
+}
+
+#genre,
+#actors,
+#imdb-rate,
+#total,
+#plot {
+  width: 100%;
+  margin: 1rem auto;
+  padding: 1.5rem 2rem;
+  color: #d1d1d6;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  font-size: 1.5rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+#genre span,
+#actors span,
+#imdb-rate span,
+#total span,
+#plot span {
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 700;
+}
+
+#trailer {
+  width: 100%;
+  margin: 2rem auto;
+  padding: 2rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  text-align: left;
+}
+
+#trailer > span {
+  display: block;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+#icon {
+  border-radius: 0.8rem;
+}
+
+#trailer iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 0.6rem;
+}
+
+hr {
+  width: min(1000px, 85%);
+  margin: 0 auto;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+#loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.spinner,
+.detail-spinner {
+  width: 3.8rem;
+  height: 3.8rem;
+  border: 3px solid #444;
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.detail-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 3rem;
+  color: var(--muted);
+}
+
+.detail-spinner {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.detail-error {
+  padding: 2.5rem;
+  color: var(--error);
+  text-align: center;
+}
+
+.error-not-found {
+  font-family: inherit;
+  text-align: center;
+}
+
+h1.error-not-found {
+  margin-top: 15vh;
+  margin-bottom: 1.2rem;
+  color: var(--text);
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-weight: 700;
+}
+
+p.error-not-found {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  color: var(--muted);
+  font-size: 1.5rem;
+}
+
+.error-img {
+  display: block;
+  width: 15rem;
+  height: 15rem;
+  margin: 4rem auto 0;
+  object-fit: contain;
+  opacity: 0.75;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    min-height: auto;
+    padding: 5rem 2rem;
+  }
+
+  .header {
+    font-size: clamp(3.4rem, 8vw, 5.2rem);
+  }
+
+  #poster {
+    width: min(300px, 75vw);
+  }
+
+  .details {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  #n-1 {
+    margin-top: 7rem;
+    font-size: clamp(3rem, 10vw, 4.4rem);
+  }
+
+  .form {
+    min-height: 30rem;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .card {
+    padding: 4rem 1.2rem;
+  }
+
+  .header {
+    font-size: clamp(3rem, 9vw, 4.4rem);
+    letter-spacing: -0.15rem;
+  }
+
+  #poster {
+    width: min(270px, 80vw);
+  }
+
+  #genre,
+  #actors,
+  #imdb-rate,
+  #total,
+  #plot {
+    padding: 1.3rem;
+    font-size: 1.4rem;
+  }
+
+  #trailer {
+    padding: 1.2rem;
+  }
+}
